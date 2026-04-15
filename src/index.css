@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0A192F;
+  --color-panelBg: #112240;
+  --color-accentLight: #64B5F6;
+  --color-accentCyan: #00E5FF;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-darkBg)] text-gray-100 antialiased selection:bg-[var(--color-accentCyan)] selection:text-[var(--color-darkBg)] m-0 p-0 font-sans;
+  }
+}
+
+.glass-panel {
+  background: rgba(17, 34, 64, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 181, 246, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+}
+
+.glow-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+  transform: translateY(-4px);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+/* Custom Scrollbar for better dark mode experience */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A192F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #112240;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64B5F6;
+}
